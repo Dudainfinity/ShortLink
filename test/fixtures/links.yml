@@ -1,0 +1,2 @@
+# Os testes criam seus próprios links; sem fixtures para evitar interferência
+# com o índice único de short_code e com a sequência de ids.

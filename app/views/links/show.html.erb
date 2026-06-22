@@ -1,0 +1,29 @@
+<% content_for :title, "Estatísticas — #{@link.short_code}" %>
+
+<section class="stats">
+  <a href="<%= root_path %>" class="back">← Voltar</a>
+
+  <div class="stats-card">
+    <div class="big-number">
+      <span class="value"><%= @link.clicks_count %></span>
+      <span class="label"><%= @link.clicks_count == 1 ? "clique" : "cliques" %></span>
+    </div>
+
+    <dl class="stats-meta">
+      <dt>Código curto</dt>
+      <dd>
+        <% short = short_url(@link.short_code) %>
+        <a href="<%= short %>" target="_blank" rel="noopener" class="code"><%= @link.short_code %></a>
+      </dd>
+
+      <dt>Link curto completo</dt>
+      <dd><a href="<%= short %>" target="_blank" rel="noopener"><%= short %></a></dd>
+
+      <dt>URL original</dt>
+      <dd><a href="<%= @link.original_url %>" target="_blank" rel="noopener"><%= @link.original_url %></a></dd>
+
+      <dt>Criado em</dt>
+      <dd><%= @link.created_at.strftime("%d/%m/%Y às %H:%M") %></dd>
+    </dl>
+  </div>
+</section>

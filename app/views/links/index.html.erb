@@ -1,0 +1,68 @@
+<% content_for :title, "ShortLink — Encurtador de URLs" %>
+
+<section class="hero">
+  <h1>Encurte suas URLs</h1>
+  <p class="sub">Cole um link longo e receba um código curto. Cada acesso é contado.</p>
+
+  <%= form_with model: @link, url: links_path, class: "shorten-form" do |form| %>
+    <% if @link.errors.any? %>
+      <div class="form-error">
+        <%= @link.errors.full_messages_for(:original_url).first || "Não foi possível encurtar o link." %>
+      </div>
+    <% end %>
+    <div class="input-row">
+      <%= form.url_field :original_url,
+            placeholder: "https://exemplo.com/uma/url/bem/longa",
+            autofocus: true, autocomplete: "off",
+            value: @link.original_url %>
+      <%= form.submit "Encurtar" %>
+    </div>
+  <% end %>
+</section>
+
+<section class="links">
+  <h2>Links recentes</h2>
+
+  <% if @links.any? %>
+    <table class="links-table">
+      <thead>
+        <tr>
+          <th>Código curto</th>
+          <th>URL original</th>
+          <th class="num">Cliques</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @links.each do |link| %>
+          <tr>
+            <td>
+              <% short = short_url(link.short_code) %>
+              <a href="<%= short %>" target="_blank" rel="noopener" class="code"><%= link.short_code %></a>
+            </td>
+            <td class="original" title="<%= link.original_url %>"><%= truncate(link.original_url, length: 60) %></td>
+            <td class="num"><span class="clicks"><%= link.clicks_count %></span></td>
+            <td class="actions">
+              <button type="button" class="copy" data-url="<%= short %>">Copiar</button>
+              <%= link_to "Estatísticas", link_path(link), class: "stats-link" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="empty">Nenhum link ainda. Encurte o primeiro acima.</p>
+  <% end %>
+</section>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".copy");
+    if (!btn) return;
+    navigator.clipboard.writeText(btn.dataset.url).then(() => {
+      const original = btn.textContent;
+      btn.textContent = "Copiado!";
+      setTimeout(() => (btn.textContent = original), 1500);
+    });
+  });
+</script>
